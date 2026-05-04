@@ -1,0 +1,152 @@
+{
+  "//": "🎓 JAVELIN EDUCATIONAL AGENT CONFIGURATION",
+  "//": "This file demonstrates secure configuration practices for educational security frameworks",
+
+  "_metadata": {
+    "version": "0.1.0",
+    "purpose": "educational-security-training",
+    "environment": "lab",
+    "lastUpdated": "2026-05-04T00:00:00Z"
+  },
+
+  "_documentation": {
+    "description": "Enhanced configuration for Javelin educational C2 framework",
+    "usage": "Copy to javelin-agent.json and customize for your lab environment",
+    "securityNote": "Never use production credentials in educational environments",
+    "educationalObjectives": [
+      "Demonstrate secure configuration practices",
+      "Show configuration validation techniques",
+      "Illustrate defense-in-depth configuration security"
+    ]
+  },
+
+  "//": "🔗 CONNECTION SETTINGS",
+  "serverUrl": "https://localhost:7878",
+  "authToken": "educational-lab-token-2026",
+
+  "//": "🤖 AGENT IDENTIFICATION",
+  "botId": "custom-educational-agent",
+  "environment": "lab",
+
+  "//": "⏱️ TIMING CONFIGURATION",
+  "beaconInterval": 5000,
+  "jitterRange": 2000,
+  "requestTimeout": 30000,
+  "maxRetries": 3,
+
+  "//": "🎓 EDUCATIONAL SETTINGS",
+  "educational": {
+    "labAcknowledgment": true,
+    "demonstrationMode": true,
+    "auditLevel": "comprehensive",
+    "securityWarnings": true
+  },
+
+  "//": "🔒 SECURITY CONFIGURATION",
+  "security": {
+    "validateServerCertificate": true,
+    "allowSelfSignedCerts": false,
+    "maxTaskExecutionTime": 300000,
+    "enableAuditLogging": true
+  },
+
+  "//": "📝 LOGGING CONFIGURATION",
+  "logging": {
+    "level": "INFO",
+    "auditLevel": "DEBUG",
+    "enableStructuredLogging": true,
+    "enableSecurityAudit": true,
+    "logDestination": ["console", "file"],
+    "maxLogFileSize": "10MB",
+    "logRetentionDays": 7
+  },
+
+  "//": "🧪 EDUCATIONAL TASK LIMITS",
+  "taskLimits": {
+    "maxOutputSize": 1048576,
+    "maxExecutionTime": 300000,
+    "enableCredentialMasking": true,
+    "enableEducationalWarnings": true,
+    "allowedTaskTypes": [
+      "sysinfo", "shell", "file", "screenshot", "webcam",
+      "process", "credential", "browser", "persistence", "sudo", "shell_session"
+    ]
+  },
+
+  "//": "🌐 NETWORK CONFIGURATION",
+  "network": {
+    "connectTimeout": 10000,
+    "readTimeout": 30000,
+    "userAgent": "Javelin-Educational-Agent/0.1.0",
+    "proxyHost": null,
+    "proxyPort": null,
+    "enableTls": true,
+    "tlsVersion": "TLSv1.3"
+  },
+
+  "//": "📊 MONITORING & METRICS",
+  "monitoring": {
+    "enableMetrics": true,
+    "metricsInterval": 60000,
+    "healthCheckEndpoint": "/health",
+    "enablePerformanceLogging": true
+  },
+
+  "//": "🔧 ADVANCED SETTINGS",
+  "advanced": {
+    "enableDebugMode": false,
+    "enableVerboseLogging": false,
+    "customHeaders": {
+      "X-Educational-Framework": "Javelin",
+      "X-Lab-Environment": "true"
+    },
+    "featureFlags": {
+      "enableEnhancedAudit": true,
+      "enableRealTimeMetrics": false,
+      "enableAdvancedTasking": true
+    }
+  },
+
+  "//": "🎯 EDUCATIONAL PROFILES",
+  "profiles": {
+    "classroom": {
+      "description": "Multi-student classroom environment",
+      "beaconInterval": 10000,
+      "maxConcurrentTasks": 5,
+      "enableQuietMode": true
+    },
+    "research": {
+      "description": "Security research environment",
+      "beaconInterval": 3000,
+      "enableAdvancedLogging": true,
+      "allowExperimentalFeatures": true
+    },
+    "demo": {
+      "description": "Live demonstration environment",
+      "beaconInterval": 8000,
+      "enableVisualFeedback": true,
+      "showEducationalMessages": true
+    }
+  },
+
+  "//": "📚 HELP & DOCUMENTATION",
+  "help": {
+    "configurationDocs": "https://github.com/your-repo/javelin/docs/configuration.md",
+    "securityGuidelines": "https://github.com/your-repo/javelin/docs/security.md",
+    "educationalObjectives": "https://github.com/your-repo/javelin/docs/educational-objectives.md",
+    "troubleshooting": "https://github.com/your-repo/javelin/docs/troubleshooting.md"
+  },
+
+  "//": "⚖️ LEGAL & COMPLIANCE",
+  "legal": {
+    "educationalPurposeOnly": true,
+    "authorizedLabUseOnly": true,
+    "noProductionDeployment": true,
+    "complianceFramework": "Educational-Use-Only",
+    "dataRetentionPolicy": "7-days-educational-only",
+    "privacyNotice": "No personal data collection beyond educational demonstration"
+  },
+
+  "//": "🏁 END OF CONFIGURATION",
+  "_configurationEnd": true
+}

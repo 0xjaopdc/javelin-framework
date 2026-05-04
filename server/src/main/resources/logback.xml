@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- 🎓 Educational Logging Configuration for Javelin C2 Server -->
+
+    <!-- Console Appender (Human Readable for Educational Demos) -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- File Appender (Structured JSON for SIEM Integration) -->
+    <appender name="JSON_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/javelin-server.json</file>
+        <encoder class="ch.qos.logback.core.encoder.JsonEncoder">
+            <includeContext>true</includeContext>
+            <includeMdc>true</includeMdc>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>logs/javelin-server.%d{yyyy-MM-dd}.%i.json</fileNamePattern>
+            <maxFileSize>25MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Security Audit Trail (C2 Operations) -->
+    <appender name="AUDIT_TRAIL" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/audit-server.jsonl</file>
+        <encoder class="ch.qos.logback.core.encoder.JsonEncoder">
+            <includeContext>true</includeContext>
+            <includeMdc>true</includeMdc>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/audit-server.%d{yyyy-MM-dd-HH}.jsonl</fileNamePattern>
+            <maxHistory>168</maxHistory> <!-- 7 days * 24 hours -->
+            <totalSizeCap>2GB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Async Wrappers for High-Volume C2 Traffic -->
+    <appender name="ASYNC_JSON" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="JSON_FILE"/>
+        <queueSize>2000</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <includeCallerData>false</includeCallerData>
+    </appender>
+
+    <appender name="ASYNC_AUDIT" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="AUDIT_TRAIL"/>
+        <queueSize>5000</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <includeCallerData>true</includeCallerData>
+    </appender>
+
+    <!-- Security Audit Logger -->
+    <logger name="lab.javelin.audit" level="INFO" additivity="false">
+        <appender-ref ref="ASYNC_AUDIT"/>
+    </logger>
+
+    <!-- C2-specific logging levels for educational visibility -->
+    <logger name="lab.javelin.server.routes.ApiRoutes" level="INFO"/>
+    <logger name="lab.javelin.server.store.Store" level="INFO"/>
+    <logger name="io.javalin" level="WARN"/> <!-- Reduce Javalin noise -->
+    <logger name="org.eclipse.jetty" level="WARN"/> <!-- Reduce Jetty noise -->
+
+    <!-- Root Logger -->
+    <root level="${LOG_LEVEL:-INFO}">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="ASYNC_JSON"/>
+    </root>
+
+    <!-- Educational status logging -->
+    <statusListener class="ch.qos.logback.core.status.OnConsoleStatusListener" />
+
+</configuration>

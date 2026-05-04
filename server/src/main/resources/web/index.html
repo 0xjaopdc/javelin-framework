@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>javelin C2</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Mobile-First C2 Interface -->
+    <div class="app">
+        <!-- Header: Agent Status & Menu -->
+        <header class="mobile-header">
+            <div class="agent-status">
+                <span class="agent-name" id="selected-agent">No agent</span>
+                <span class="connection-status" id="connection-status">offline</span>
+            </div>
+            <button class="menu-btn" id="menu-btn" onclick="app.openAgentSelector()">
+                <span class="hamburger"></span>
+            </button>
+        </header>
+
+        <!-- Main Terminal Area -->
+        <main class="terminal-area">
+            <div class="terminal-output" id="terminal-output">javelin remote access terminal v1.0
+connection established - type commands or use controls below
+
+</div>
+        </main>
+
+        <!-- Command Input -->
+        <section class="command-input">
+            <input
+                type="text"
+                class="cmd-input"
+                id="terminal-input"
+                placeholder="Enter command..."
+                autocomplete="off"
+                autocapitalize="off"
+                autocorrect="off"
+                spellcheck="false"
+            >
+            <button class="send-btn" id="send-btn">Send</button>
+        </section>
+
+        <!-- Bottom Action Bar -->
+        <nav class="bottom-actions">
+            <button class="action-btn" id="btn-sysinfo" data-action="system">
+                <span class="icon">📊</span>
+                <span class="label">System</span>
+            </button>
+            <button class="action-btn" id="btn-screenshot" data-action="screenshot">
+                <span class="icon">📸</span>
+                <span class="label">Screen</span>
+            </button>
+            <button class="action-btn" id="btn-files" data-action="files">
+                <span class="icon">📂</span>
+                <span class="label">Files</span>
+            </button>
+            <button class="action-btn" id="btn-settings" data-action="settings">
+                <span class="icon">⚙️</span>
+                <span class="label">Settings</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Modal: Agent Selector -->
+    <div class="modal" id="agent-modal">
+        <div class="modal-backdrop" onclick="app.closeModal('agent-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🤖 Connected Agents</h3>
+                <button class="close-btn" onclick="app.closeModal('agent-modal')">×</button>
+            </div>
+            <div class="agent-list" id="bot-list">
+                <div class="loading">Loading agents...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Screenshot Viewer -->
+    <div class="modal" id="image-modal">
+        <div class="modal-backdrop" onclick="app.closeModal('image-modal')"></div>
+        <div class="image-viewer">
+            <div class="image-header">
+                <h3 id="image-title">📸 Screenshot</h3>
+                <button class="close-btn" onclick="app.closeModal('image-modal')">×</button>
+            </div>
+            <div class="image-container">
+                <img id="modal-image" alt="Screenshot">
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: File Browser -->
+    <div class="modal" id="file-modal">
+        <div class="modal-backdrop" onclick="app.closeModal('file-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>📂 File Browser</h3>
+                <button class="close-btn" onclick="app.closeModal('file-modal')">×</button>
+            </div>
+            <div class="file-browser">
+                <div class="path-input">
+                    <input type="text" id="file-path" placeholder="/home/user" value="/home/user">
+                    <button class="browse-btn" id="btn-files-list">Browse</button>
+                </div>
+                <div class="file-actions">
+                    <button class="action-btn-secondary" id="btn-file-read">Read File</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Settings Panel -->
+    <div class="modal" id="settings-modal">
+        <div class="modal-backdrop" onclick="app.closeModal('settings-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>⚙️ Settings</h3>
+                <button class="close-btn" onclick="app.closeModal('settings-modal')">×</button>
+            </div>
+            <div class="settings-panel">
+                <!-- Sudo Controls -->
+                <div class="setting-group">
+                    <h4>🔐 Privilege Escalation</h4>
+                    <input type="password" id="sudo-password" placeholder="sudo password"
+                           autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+                    <div class="button-group">
+                        <button class="action-btn-secondary" id="btn-shell-set-password">Set Password</button>
+                        <button class="action-btn-danger" id="btn-sudo-install-hijack">Install Hijack</button>
+                        <button class="action-btn-secondary" id="btn-sudo-dump-passwords">View Captured</button>
+                    </div>
+                </div>
+
+                <!-- Session Controls -->
+                <div class="setting-group">
+                    <h4>🖥️ Session Control</h4>
+                    <div class="button-group">
+                        <button class="action-btn-secondary" id="btn-shell-start">Start Session</button>
+                        <button class="action-btn-secondary" id="btn-shell-status">Check Status</button>
+                        <button class="action-btn-danger" id="btn-shell-stop">Stop Session</button>
+                    </div>
+                </div>
+
+                <!-- Webcam Controls -->
+                <div class="setting-group">
+                    <h4>📷 Camera Control</h4>
+                    <div class="button-group">
+                        <button class="action-btn-secondary" id="btn-webcam">Capture Photo</button>
+                    </div>
+                </div>
+
+                <!-- Credential Harvesting -->
+                <div class="setting-group">
+                    <h4>🔑 Credential Harvesting</h4>
+                    <div class="button-group">
+                        <button class="action-btn-danger" id="btn-harvest-ssh">Extract SSH Keys</button>
+                        <button class="action-btn-danger" id="btn-harvest-aws">AWS Credentials</button>
+                        <button class="action-btn-danger" id="btn-harvest-git">Git Configs</button>
+                        <button class="action-btn-danger" id="btn-harvest-all">Harvest All</button>
+                    </div>
+                </div>
+
+                <!-- Browser Data Extraction -->
+                <div class="setting-group">
+                    <h4>🌐 Browser Data</h4>
+                    <div class="button-group">
+                        <button class="action-btn-danger" id="btn-browser-passwords">Steal Passwords</button>
+                        <button class="action-btn-danger" id="btn-browser-cookies">Extract Cookies</button>
+                        <button class="action-btn-danger" id="btn-browser-history">Browsing History</button>
+                        <button class="action-btn-danger" id="btn-browser-all">Extract All</button>
+                    </div>
+                </div>
+
+                <!-- Persistence & Backdoors -->
+                <div class="setting-group">
+                    <h4>🎯 Persistence Tools</h4>
+                    <div class="button-group">
+                        <button class="action-btn-danger" id="btn-persist-cron">Install Cron Job</button>
+                        <button class="action-btn-danger" id="btn-persist-service">Systemd Service</button>
+                        <button class="action-btn-danger" id="btn-persist-bashrc">Shell Profile</button>
+                        <button class="action-btn-secondary" id="btn-persist-list">List Methods</button>
+                    </div>
+                </div>
+
+                <!-- Process Management -->
+                <div class="setting-group">
+                    <h4>⚙️ Process Control</h4>
+                    <div class="button-group">
+                        <button class="action-btn-secondary" id="btn-process-list">List Processes</button>
+                        <button class="action-btn-danger" id="btn-process-inject">Process Injection</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Output Viewer -->
+    <div class="modal" id="output-modal">
+        <div class="modal-backdrop" onclick="app.closeModal('output-modal')"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="output-title">📋 Output</h3>
+                <button class="close-btn" onclick="app.closeModal('output-modal')">×</button>
+            </div>
+            <div class="output-content" id="modal-output"></div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal">
+        <div class="modal-backdrop"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>🔐 Authentication</h3>
+            </div>
+            <div class="auth-form">
+                <p>Enter your C2 auth token:</p>
+                <input type="password" id="auth-token-input" placeholder="demo-token"
+                       autocomplete="new-password" autocapitalize="off" autocorrect="off" spellcheck="false">
+                <button class="action-btn-primary" id="btn-auth-submit">Connect to C2</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

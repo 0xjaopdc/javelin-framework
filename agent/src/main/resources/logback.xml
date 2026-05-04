@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- 🎓 Educational Logging Configuration for Javelin Agent -->
+
+    <!-- Console Appender (Human Readable for Educational Demos) -->
+    <appender name="CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- File Appender (Structured JSON for Analysis) -->
+    <appender name="JSON_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/javelin-agent.json</file>
+        <encoder class="ch.qos.logback.core.encoder.JsonEncoder">
+            <includeContext>true</includeContext>
+            <includeMdc>true</includeMdc>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.SizeAndTimeBasedRollingPolicy">
+            <fileNamePattern>logs/javelin-agent.%d{yyyy-MM-dd}.%i.json</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>500MB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Security Audit Trail (Immutable) -->
+    <appender name="AUDIT_TRAIL" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/audit-agent.jsonl</file>
+        <encoder class="ch.qos.logback.core.encoder.JsonEncoder">
+            <includeContext>true</includeContext>
+            <includeMdc>true</includeMdc>
+        </encoder>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/audit-agent.%d{yyyy-MM-dd-HH}.jsonl</fileNamePattern>
+            <maxHistory>168</maxHistory> <!-- 7 days * 24 hours -->
+            <totalSizeCap>1GB</totalSizeCap>
+        </rollingPolicy>
+    </appender>
+
+    <!-- Async Wrappers for Performance -->
+    <appender name="ASYNC_JSON" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="JSON_FILE"/>
+        <queueSize>1000</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <includeCallerData>false</includeCallerData>
+    </appender>
+
+    <appender name="ASYNC_AUDIT" class="ch.qos.logback.classic.AsyncAppender">
+        <appender-ref ref="AUDIT_TRAIL"/>
+        <queueSize>2000</queueSize>
+        <discardingThreshold>0</discardingThreshold>
+        <includeCallerData>true</includeCallerData>
+    </appender>
+
+    <!-- Security Audit Logger -->
+    <logger name="lab.javelin.audit" level="INFO" additivity="false">
+        <appender-ref ref="ASYNC_AUDIT"/>
+    </logger>
+
+    <!-- Task-specific logging levels for educational clarity -->
+    <logger name="lab.javelin.agent.tasks.CredentialTask" level="INFO"/>
+    <logger name="lab.javelin.agent.tasks.ShellTask" level="INFO"/>
+    <logger name="lab.javelin.agent.tasks.ProcessTask" level="INFO"/>
+    <logger name="lab.javelin.agent.ClientLoop" level="INFO"/>
+
+    <!-- Root Logger -->
+    <root level="${LOG_LEVEL:-INFO}">
+        <appender-ref ref="CONSOLE"/>
+        <appender-ref ref="ASYNC_JSON"/>
+    </root>
+
+    <!-- Educational Note -->
+    <statusListener class="ch.qos.logback.core.status.OnConsoleStatusListener" />
+
+</configuration>
